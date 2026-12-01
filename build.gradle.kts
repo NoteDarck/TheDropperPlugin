@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "io.github.notedarck"
-version = "0.1.0"
+version = "0.2.0"
 
 description = "Dropper minigame for Paper 26.2"
 

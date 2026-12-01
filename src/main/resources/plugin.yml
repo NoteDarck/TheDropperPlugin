@@ -7,7 +7,7 @@ description: Dropper minigame for Paper servers
 commands:
   drop:
     description: Entra, sai e consulta informações do Dropper
-    usage: /drop <play|leave|stats>
+    usage: /drop <play|leave|stats|menu>
     aliases: [dropper]
   dropadmin:
     description: Administra a arena do Dropper

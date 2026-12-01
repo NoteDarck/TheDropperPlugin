@@ -14,9 +14,9 @@ public final class DropAdminCommand implements CommandExecutor, TabCompleter {
         String sub = args.length == 0 ? "info" : args[0].toLowerCase();
         switch (sub) {
             case "setlobby" -> { if (!(sender instanceof Player p)) return true; manager.plugin().getConfig().set("lobby.world", p.getWorld().getName()); manager.plugin().getConfig().set("lobby.x", p.getLocation().getX()); manager.plugin().getConfig().set("lobby.y", p.getLocation().getY()); manager.plugin().getConfig().set("lobby.z", p.getLocation().getZ()); manager.plugin().getConfig().set("lobby.yaw", p.getLocation().getYaw()); manager.plugin().getConfig().set("lobby.pitch", p.getLocation().getPitch()); manager.plugin().saveConfig(); sender.sendMessage("§aLobby definido."); }
-            case "setspawn" -> setLocation(sender, "arena.spawn", "Spawn da arena definido.");
-            case "setfinish" -> setLocation(sender, "arena.finish", "Chegada definida.");
-            case "setdeathy" -> { if (!(sender instanceof Player p)) return true; manager.plugin().getConfig().set("arena.death-y", p.getLocation().getY()); manager.plugin().saveConfig(); sender.sendMessage("§aAltura de morte definida."); }
+            case "setspawn" -> setLocation(sender, manager.arenaPath() + ".spawn", "Spawn da arena ativa definido.");
+            case "setfinish" -> setLocation(sender, manager.arenaPath() + ".finish", "Chegada da arena ativa definida.");
+            case "setdeathy" -> { if (!(sender instanceof Player p)) return true; manager.plugin().getConfig().set(manager.arenaPath() + ".death-y", p.getLocation().getY()); manager.plugin().saveConfig(); sender.sendMessage("§aAltura de morte da arena ativa definida."); }
             case "start" -> { manager.forceStart(); sender.sendMessage("§aPartida forçada."); }
             case "stop" -> { manager.forceStop(); sender.sendMessage("§aArena parada."); }
             case "reload" -> { manager.plugin().reloadConfig(); sender.sendMessage("§aConfiguração recarregada."); }

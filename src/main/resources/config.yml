@@ -15,21 +15,26 @@ lobby:
   yaw: 0.0
   pitch: 0.0
 
-arena:
-  name: starter
-  world: world
-  spawn:
-    x: 10.5
-    y: 120.0
-    z: 0.5
-    yaw: 0.0
-    pitch: 0.0
-  finish:
-    x: 10.5
-    y: 80.0
-    z: 0.5
-    radius: 3.0
-  death-y: 60.0
+# Cadastre todas as arenas neste arquivo.
+# Cada arena precisa de world, spawn, finish e death-y.
+arenas:
+  starter:
+    display-name: "Starter Dropper"
+    world: world
+    spawn:
+      x: 10.5
+      y: 120.0
+      z: 0.5
+      yaw: 0.0
+      pitch: 0.0
+    finish:
+      x: 10.5
+      y: 80.0
+      z: 0.5
+      radius: 3.0
+    death-y: 60.0
+    icon: WATER_BUCKET
+    enabled: true
 
 messages:
   prefix: "&b&lTheDropper &8» &f"

@@ -7,6 +7,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -36,6 +38,19 @@ public final class ArenaListener implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) { if (manager.isPlaying(event.getPlayer())) manager.leave(event.getPlayer(), "Você saiu da partida."); }
+
+    @EventHandler
+    public void onMenuClick(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        if (!manager.isArenaMenu(event.getView().getTitle())) return;
+        event.setCancelled(true);
+        if (event.getClickedInventory() == event.getView().getTopInventory()) manager.clickArenaMenu(player, event.getRawSlot());
+    }
+
+    @EventHandler
+    public void onMenuDrag(InventoryDragEvent event) {
+        if (manager.isArenaMenu(event.getView().getTitle())) event.setCancelled(true);
+    }
 
     @EventHandler
     public void onCommand(PlayerCommandPreprocessEvent event) {

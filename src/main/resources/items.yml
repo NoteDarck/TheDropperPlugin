@@ -1,0 +1,19 @@
+menu:
+  title: "&b&lArenas de Dropper"
+  size: 27
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: "&7"
+  arena:
+    material: WATER_BUCKET
+    name: "&b%arena%"
+    lore:
+      - "&7Status: %status%"
+      - "&7Jogadores: &f%players%/%max_players%"
+      - "&7"
+      - "&eClique para entrar"
+  disabled:
+    material: BARRIER
+    name: "&c%arena%"
+    lore:
+      - "&7Esta arena está desativada."

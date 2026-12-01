@@ -16,9 +16,10 @@ public final class DropCommand implements CommandExecutor, TabCompleter {
             case "play", "join" -> manager.join(player);
             case "leave", "sair" -> manager.leave(player, "Você saiu da partida.");
             case "stats" -> player.sendMessage("§bTheDropper §8» §fEstatísticas serão adicionadas na próxima versão.");
-            default -> player.sendMessage("§bTheDropper §8» §fUse /drop <play|leave|stats>");
+            case "menu", "arenas", "arena" -> manager.openArenaMenu(player);
+            default -> player.sendMessage("§bTheDropper §8» §fUse /drop <play|leave|stats|menu>");
         }
         return true;
     }
-    @Override public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) { return args.length == 1 ? List.of("play", "leave", "stats") : List.of(); }
+    @Override public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) { return args.length == 1 ? List.of("play", "leave", "stats", "menu", "arenas") : List.of(); }
 }

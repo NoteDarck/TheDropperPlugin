@@ -13,7 +13,7 @@ Plugin de minigame Dropper para servidores Paper 26.2.
 ./gradlew clean build
 ```
 
-O JAR será criado em `build/libs/TheDropper-0.1.0.jar`.
+O JAR será criado em `build/libs/TheDropper-0.2.0.jar`.
 
 ## Instalação
 
@@ -27,6 +27,7 @@ O JAR será criado em `build/libs/TheDropper-0.1.0.jar`.
 - `/drop play` entra na arena.
 - `/drop leave` sai da partida e restaura o estado original.
 - `/drop stats` mostra o estado atual de estatísticas (persistência será adicionada em versão futura).
+- `/drop menu` ou `/drop arenas` abre o menu com todas as arenas cadastradas.
 
 ## Comandos administrativos
 
@@ -41,7 +42,14 @@ Requer `thedropper.admin`:
 - `/dropadmin stop`
 - `/dropadmin reload`
 
-O MVP possui uma arena configurável, fila, contagem regressiva, scoreboard, detecção de chegada/queda, proteção básica e restauração do jogador.
+## Configuração
+
+- `config.yml`: regras gerais, lobby e todas as arenas na seção `arenas:`.
+- `items.yml`: título, materiais, nomes e lore dos itens do menu.
+
+Para adicionar uma arena, copie uma entrada dentro de `arenas:`, dê a ela um nome único e configure `world`, `spawn`, `finish`, `death-y` e `enabled`. Depois use `/drop reload` ou reinicie o servidor.
+
+O MVP possui arenas cadastráveis, seleção pelo menu, fila, contagem regressiva, scoreboard, detecção de chegada/queda, proteção básica e restauração do jogador.
 
 ## Licença
 

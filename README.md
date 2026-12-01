@@ -13,7 +13,7 @@ Plugin de minigame Dropper para servidores Paper 26.2.
 ./gradlew clean build
 ```
 
-O JAR será criado em `build/libs/TheDropper-0.4.0.jar`.
+O JAR será criado em `build/libs/TheDropper-0.4.1.jar`.
 
 ## Instalação
 
@@ -65,6 +65,39 @@ Use `action: lobby` para levar o jogador ao lobby configurado no `config.yml`. U
 Para adicionar uma arena, copie uma entrada dentro de `arenas:`, dê a ela um nome único e configure `world`, `spawn`, `finish`, `death-y` e `enabled`. Depois use `/drop reload` ou reinicie o servidor.
 
 O MVP possui arenas cadastráveis, seleção pelo menu, fila, contagem regressiva, scoreboard, detecção de chegada/queda, proteção básica e restauração do jogador.
+
+## Permissões no LuckPerms
+
+O plugin possui estas permissões:
+
+- `thedropper.play`: permite usar `/drop play`, `/drop menu`, `/drop arenas`, `/drop stats` e abrir o menu de arenas. Ela é concedida por padrão aos jogadores.
+- `thedropper.admin`: permite usar todos os comandos `/dropadmin`. Ela é concedida por padrão somente a operadores.
+
+Para conceder acesso aos jogadores padrão:
+
+```text
+/lp group default permission set thedropper.play true
+```
+
+Para conceder acesso administrativo a um grupo chamado `staff`:
+
+```text
+/lp group staff permission set thedropper.admin true
+```
+
+Para conceder administração a um jogador específico:
+
+```text
+/lp user NOME_DO_JOGADOR permission set thedropper.admin true
+```
+
+Para remover uma permissão:
+
+```text
+/lp group staff permission unset thedropper.admin
+```
+
+O comando `/drop leave` continua disponível para que o jogador consiga sair de uma partida mesmo sem a permissão de jogar.
 
 ## Licença
 

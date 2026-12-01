@@ -12,6 +12,10 @@ public final class DropCommand implements CommandExecutor, TabCompleter {
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player player)) { sender.sendMessage("Somente jogadores podem usar este comando."); return true; }
         String sub = args.length == 0 ? "play" : args[0].toLowerCase();
+        if (!sub.equals("leave") && !sub.equals("sair") && !player.hasPermission("thedropper.play")) {
+            player.sendMessage("§cVocê não tem permissão para usar este comando.");
+            return true;
+        }
         switch (sub) {
             case "play", "join" -> manager.join(player);
             case "leave", "sair" -> manager.leave(player, "Você saiu da partida.");

@@ -15,7 +15,7 @@ public final class DropCommand implements CommandExecutor, TabCompleter {
         switch (sub) {
             case "play", "join" -> manager.join(player);
             case "leave", "sair" -> manager.leave(player, "Você saiu da partida.");
-            case "stats" -> player.sendMessage("§bTheDropper §8» §fEstatísticas serão adicionadas na próxima versão.");
+            case "stats" -> manager.stats().openBook(player, manager);
             case "menu", "arenas", "arena" -> manager.openArenaMenu(player);
             default -> player.sendMessage("§bTheDropper §8» §fUse /drop <play|leave|stats|menu>");
         }

@@ -1,6 +1,7 @@
 package io.github.notedarck.thedropper.arena;
 
 import io.github.notedarck.thedropper.TheDropperPlugin;
+import io.github.notedarck.thedropper.stats.StatsManager;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -23,6 +24,7 @@ public final class ArenaManager {
     private final Set<UUID> players = new LinkedHashSet<>();
     private final Map<UUID, PlayerState> savedStates = new HashMap<>();
     private final YamlConfiguration items;
+    private final StatsManager stats;
     private State state = State.WAITING;
     private BukkitTask task;
     private int countdown;
@@ -34,6 +36,7 @@ public final class ArenaManager {
         this.plugin = plugin;
         plugin.saveResource("items.yml", false);
         this.items = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "items.yml"));
+        this.stats = new StatsManager(plugin);
         this.activeArena = arenaNames().stream().findFirst().orElse("starter");
         this.remaining = gameTime();
     }
@@ -46,6 +49,7 @@ public final class ArenaManager {
     public int minPlayers() { return plugin.getConfig().getInt("settings.min-players", 1); }
     public int gameTime() { return plugin.getConfig().getInt("settings.game-time-seconds", 120); }
     public String activeArena() { return activeArena; }
+    public StatsManager stats() { return stats; }
     public String arenaPath() { return "arenas." + activeArena; }
 
     public List<String> arenaNames() {
@@ -98,12 +102,12 @@ public final class ArenaManager {
 
     private void beginGame() {
         cancelTask(); state = State.RUNNING; remaining = gameTime();
-        for (UUID uuid : players) { Player p = Bukkit.getPlayer(uuid); if (p != null) { p.teleport(location("spawn")); p.sendTitle("§b§lDROP!", "§fBoa sorte", 5, 30, 10); } }
+        for (UUID uuid : players) { Player p = Bukkit.getPlayer(uuid); if (p != null) { stats.recordGame(p); p.teleport(location("spawn")); p.sendTitle("§b§lDROP!", "§fBoa sorte", 5, 30, 10); } }
         task = Bukkit.getScheduler().runTaskTimer(plugin, () -> { remaining--; updateScoreboards(); if (remaining <= 0) end("Tempo esgotado."); }, 20L, 20L);
     }
 
-    public void finish(Player player) { if (!isPlaying(player) || state != State.RUNNING) return; winner = player.getUniqueId(); end(player.getName() + " venceu o Dropper!"); }
-    public void fail(Player player) { if (!isPlaying(player) || state != State.RUNNING) return; player.teleport(location("spawn")); player.setFallDistance(0); message(player, "Você caiu! Tente novamente."); }
+    public void finish(Player player) { if (!isPlaying(player) || state != State.RUNNING) return; winner = player.getUniqueId(); stats.recordWin(player, Math.max(1, gameTime() - remaining)); end(player.getName() + " venceu o Dropper!"); }
+    public void fail(Player player) { if (!isPlaying(player) || state != State.RUNNING) return; stats.recordFall(player); player.teleport(location("spawn")); player.setFallDistance(0); message(player, "Você caiu! Tente novamente."); }
 
     private void end(String text) {
         if (state != State.RUNNING) return;
@@ -128,6 +132,7 @@ public final class ArenaManager {
             List<String> lore = items.getStringList(path + ".lore").stream().map(line -> replace(line, arena)).toList();
             inventory.setItem(slot++, item(path, replace(items.getString(path + ".name", arena), arena), lore));
         }
+        inventory.setItem(statsSlot(), item("menu.stats", items.getString("menu.stats.name", "&bEstatísticas"), items.getStringList("menu.stats.lore")));
         inventory.setItem(backSlot(), item("menu.back", replace(items.getString("menu.back.name", "&cVoltar"), activeArena), items.getStringList("menu.back.lore").stream().map(line -> line.replace("%action%", backAction())).toList()));
         player.openInventory(inventory);
     }
@@ -135,6 +140,7 @@ public final class ArenaManager {
     public boolean isArenaMenu(String title) { return color(items.getString("menu.title", "&bArenas de Dropper")).equals(title); }
     public void clickArenaMenu(Player player, int slot) {
         if (slot == backSlot()) { backFromMenu(player); return; }
+        if (slot == statsSlot()) { stats.openBook(player, this); return; }
         int index = slot - 10;
         if (index < 0 || index >= arenaNames().size()) return;
         String arena = arenaNames().get(index);
@@ -142,6 +148,7 @@ public final class ArenaManager {
     }
 
     public int backSlot() { return Math.max(0, Math.min(items.getInt("menu.size", 27) - 1, items.getInt("menu.back.slot", 22))); }
+    public int statsSlot() { return Math.max(0, Math.min(items.getInt("menu.size", 27) - 1, items.getInt("menu.stats.slot", 4))); }
 
     public String backAction() {
         String action = items.getString("menu.back.action", "lobby").toLowerCase(Locale.ROOT);

@@ -13,7 +13,7 @@ Plugin de minigame Dropper para servidores Paper 26.2.
 ./gradlew clean build
 ```
 
-O JAR será criado em `build/libs/TheDropper-0.3.0.jar`.
+O JAR será criado em `build/libs/TheDropper-0.4.0.jar`.
 
 ## Instalação
 
@@ -26,7 +26,7 @@ O JAR será criado em `build/libs/TheDropper-0.3.0.jar`.
 
 - `/drop play` entra na arena.
 - `/drop leave` sai da partida e restaura o estado original.
-- `/drop stats` mostra o estado atual de estatísticas (persistência será adicionada em versão futura).
+- `/drop stats` abre seu livro de estatísticas.
 - `/drop menu` ou `/drop arenas` abre o menu com todas as arenas cadastradas.
 
 ## Comandos administrativos
@@ -46,6 +46,9 @@ Requer `thedropper.admin`:
 
 - `config.yml`: regras gerais, lobby e todas as arenas na seção `arenas:`.
 - `items.yml`: título, materiais, nomes e lore dos itens do menu.
+- `stats.yml`: criado automaticamente para salvar as estatísticas dos jogadores.
+
+O menu possui um item `WRITTEN_BOOK` configurável em `menu.stats`. Ele abre um livro virtual com partidas, vitórias, quedas, melhor tempo e informações da arena atual. O mesmo livro pode ser aberto com `/drop stats`.
 
 O item `menu.back` em `items.yml` usa `material: BARRIER` e pode voltar para o lobby ou para o spawn da arena ativa:
 

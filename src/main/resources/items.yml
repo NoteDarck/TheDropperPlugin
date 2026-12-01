@@ -4,6 +4,13 @@ menu:
   filler:
     material: GRAY_STAINED_GLASS_PANE
     name: "&7"
+  stats:
+    material: WRITTEN_BOOK
+    slot: 4
+    name: "&bEstatísticas"
+    lore:
+      - "&7Clique para abrir seu livro"
+      - "&7de estatísticas."
   arena:
     material: WATER_BUCKET
     name: "&b%arena%"

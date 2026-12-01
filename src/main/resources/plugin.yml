@@ -1,0 +1,23 @@
+name: TheDropper
+version: '${version}'
+main: io.github.notedarck.thedropper.TheDropperPlugin
+api-version: '26.2'
+author: NoteDarck
+description: Dropper minigame for Paper servers
+commands:
+  drop:
+    description: Entra, sai e consulta informações do Dropper
+    usage: /drop <play|leave|stats>
+    aliases: [dropper]
+  dropadmin:
+    description: Administra a arena do Dropper
+    usage: /dropadmin <setlobby|setspawn|setfinish|setdeathy|info|reload|start|stop>
+    permission: thedropper.admin
+    aliases: [dropadm]
+permissions:
+  thedropper.admin:
+    description: Permite administrar o TheDropper
+    default: op
+  thedropper.play:
+    description: Permite jogar no TheDropper
+    default: true

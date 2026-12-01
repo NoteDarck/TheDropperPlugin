@@ -1,0 +1,35 @@
+settings:
+  min-players: 1
+  max-players: 8
+  countdown-seconds: 10
+  game-time-seconds: 120
+  respawn-on-fail: true
+  protect-arena: true
+  scoreboard-update-ticks: 20
+
+lobby:
+  world: world
+  x: 0.5
+  y: 100.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+arena:
+  name: starter
+  world: world
+  spawn:
+    x: 10.5
+    y: 120.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+  finish:
+    x: 10.5
+    y: 80.0
+    z: 0.5
+    radius: 3.0
+  death-y: 60.0
+
+messages:
+  prefix: "&b&lTheDropper &8» &f"

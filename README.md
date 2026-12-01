@@ -13,7 +13,7 @@ Plugin de minigame Dropper para servidores Paper 26.2.
 ./gradlew clean build
 ```
 
-O JAR será criado em `build/libs/TheDropper-0.2.0.jar`.
+O JAR será criado em `build/libs/TheDropper-0.3.0.jar`.
 
 ## Instalação
 
@@ -46,6 +46,18 @@ Requer `thedropper.admin`:
 
 - `config.yml`: regras gerais, lobby e todas as arenas na seção `arenas:`.
 - `items.yml`: título, materiais, nomes e lore dos itens do menu.
+
+O item `menu.back` em `items.yml` usa `material: BARRIER` e pode voltar para o lobby ou para o spawn da arena ativa:
+
+```yaml
+menu:
+  back:
+    material: BARRIER
+    name: "&cVoltar"
+    action: lobby # lobby ou spawn
+```
+
+Use `action: lobby` para levar o jogador ao lobby configurado no `config.yml`. Use `action: spawn` para levá-lo ao spawn da arena ativa.
 
 Para adicionar uma arena, copie uma entrada dentro de `arenas:`, dê a ela um nome único e configure `world`, `spawn`, `finish`, `death-y` e `enabled`. Depois use `/drop reload` ou reinicie o servidor.
 

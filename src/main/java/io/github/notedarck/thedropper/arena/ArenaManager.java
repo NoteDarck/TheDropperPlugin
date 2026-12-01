@@ -122,21 +122,37 @@ public final class ArenaManager {
         for (int i = 0; i < size; i++) inventory.setItem(i, filler);
         int slot = 10;
         for (String arena : arenaNames()) {
-            if (slot >= size) break;
+            if (slot >= size || slot == backSlot()) break;
             boolean enabled = arenaEnabled(arena);
             String path = enabled ? "menu.arena" : "menu.disabled";
             List<String> lore = items.getStringList(path + ".lore").stream().map(line -> replace(line, arena)).toList();
             inventory.setItem(slot++, item(path, replace(items.getString(path + ".name", arena), arena), lore));
         }
+        inventory.setItem(backSlot(), item("menu.back", replace(items.getString("menu.back.name", "&cVoltar"), activeArena), items.getStringList("menu.back.lore").stream().map(line -> line.replace("%action%", backAction())).toList()));
         player.openInventory(inventory);
     }
 
     public boolean isArenaMenu(String title) { return color(items.getString("menu.title", "&bArenas de Dropper")).equals(title); }
     public void clickArenaMenu(Player player, int slot) {
+        if (slot == backSlot()) { backFromMenu(player); return; }
         int index = slot - 10;
         if (index < 0 || index >= arenaNames().size()) return;
         String arena = arenaNames().get(index);
         if (arenaEnabled(arena)) { player.closeInventory(); join(player, arena); }
+    }
+
+    public int backSlot() { return Math.max(0, Math.min(items.getInt("menu.size", 27) - 1, items.getInt("menu.back.slot", 22))); }
+
+    public String backAction() {
+        String action = items.getString("menu.back.action", "lobby").toLowerCase(Locale.ROOT);
+        return action.equals("spawn") ? "spawn" : "lobby";
+    }
+
+    private void backFromMenu(Player player) {
+        player.closeInventory();
+        if (isPlaying(player)) { message(player, "Você está em uma partida. Use /drop leave primeiro."); return; }
+        player.teleport(backAction().equals("spawn") ? location("spawn") : lobby());
+        message(player, backAction().equals("spawn") ? "Você voltou ao spawn da arena." : "Você voltou ao lobby.");
     }
 
     private ItemStack item(String path, String name, List<String> lore) {

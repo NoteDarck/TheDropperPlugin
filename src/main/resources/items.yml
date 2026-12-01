@@ -17,3 +17,11 @@ menu:
     name: "&c%arena%"
     lore:
       - "&7Esta arena está desativada."
+  back:
+    material: BARRIER
+    slot: 22
+    name: "&cVoltar"
+    action: lobby
+    lore:
+      - "&7Clique para voltar."
+      - "&7Ação atual: &f%action%"
